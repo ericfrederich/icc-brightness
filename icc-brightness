@@ -168,6 +168,15 @@ def main():
         while True:
             signal.pause()
 
+    elif len(sys.argv) == 2 and sys.argv[1].isdecimal():
+        brightness = int(sys.argv[1])
+        if brightness <= 10:
+            brightness *= 10
+        if brightness < 10:
+            print(f"Refusing to set brightness below 10 ({brightness})")
+            sys.exit(1)
+        icc_brightness(brightness, 100)
+
     elif len(sys.argv) == 3:
         brightness = int(sys.argv[1])
         max_brightness = int(sys.argv[2])
